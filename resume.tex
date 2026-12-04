@@ -13,6 +13,10 @@
 \geometry{top=0.85cm, bottom=0.85cm, left=1.35cm, right=1.35cm}
 \setlength{\parindent}{0pt}
 
+% Set \showphonetrue for direct job applications; keep \showphonefalse for public GitHub
+\newif\ifshowphone\showphonefalse
+\newcommand{\phonenumber}{+886-9XX-XXX-XXX}
+
 %%%%%%% Custom Colors & Commands %%%%%%%
 \definecolor{customblue}{RGB}{31, 56, 98}
 \definecolor{mutedgray}{RGB}{85, 85, 85}
@@ -21,21 +25,25 @@
 \newcommand{\blt}{\raisebox{0.08ex}{\scalebox{0.82}{\boldmath $<$}}}
 \newcommand{\bsim}{\raisebox{0.08ex}{\scalebox{0.85}{\boldmath $\sim$}}}
 
-\newcommand{\SectionHeader}[1]{%
-  \vspace{0.26cm}
-  {\large\bfseries\color{customblue}\MakeUppercase{#1}}\par
-  \vspace{-0.2cm}
+\newcommand{\ShadowText}[1]{%
+  \makebox[0pt][l]{\raisebox{-0.85pt}{\hspace{0.85pt}\textcolor{black!22}{#1}}}%
+  \textcolor{customblue}{#1}%
+}
+\newcommand{\SectionHeader}[2]{%
+  \vspace{0.22cm}
+  \noindent{\bfseries\ShadowText{{\fontsize{15.5pt}{18pt}\selectfont #1}{\fontsize{11.5pt}{15pt}\selectfont #2}}}\par
+  \vspace{-0.16cm}
   \noindent\textcolor{customblue}{\rule{\textwidth}{0.6pt}}\par
-  \vspace{0.1cm}
+  \vspace{0.10cm}
 }
 
 \newenvironment{workexperience}[4]{%
   \noindent\textbf{\normalsize #1} \hfill {\small\textcolor{customblue}{\textit{#4}}}\par
   \vspace{0.02cm}
   {\small\textcolor{mutedgray}{#2, #3}}\par
-  \vspace{-0.13cm}
+  \vspace{-0.12cm}
   \begin{itemize}[leftmargin=0.45cm, labelsep=0.22cm, itemsep=0.05cm, topsep=0.07cm, parsep=0pt]
-  \fontsize{9.15pt}{11.55pt}\selectfont
+  \fontsize{9.5pt}{11.75pt}\selectfont
 }{%
   \end{itemize}
   \vspace{0.04cm}
@@ -45,64 +53,64 @@
 \begin{document}
 \pagestyle{empty}
 
-% --- Header ---
+% --- Header (Original Top-Left Name/Subtitle + Right Icons) ---
 \noindent
 \begin{minipage}[t]{0.64\textwidth}
   \vspace{0pt}
   {\Huge\bfseries Cheng-Ju (Clement) Lee}\\[0.18cm]
-  {\normalsize\textcolor{mutedgray}{Software Engineer $|$ Full-Stack, CI/CD Infrastructure \& Applied AI}}
+  {\normalsize\textcolor{mutedgray}{Software Engineer $|$ Full-Stack Systems \& Applied AI}}
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.34\textwidth}
-  \vspace{-0.02cm}
+  \vspace{-0.06cm}
   \raggedleft
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.38}
   \begin{tabular}{@{}l@{}}
-    \raisebox{-0.4ex}{\includegraphics[height=10.5pt]{icon/gmail.png}} \hspace{0.15cm} \small billlcj104@gmail.com \\
+    \raisebox{-0.4ex}{\includegraphics[height=10.5pt]{icon/gmail.png}} \hspace{0.15cm} \small \href{mailto:billlcj104@gmail.com}{billlcj104@gmail.com} \\
     \raisebox{-0.4ex}{\includegraphics[height=10.5pt]{icon/github.png}} \hspace{0.15cm} \small \href{https://github.com/LilG-Cheng-Ju}{github.com/LilG-Cheng-Ju} \\
-    \raisebox{-0.4ex}{\includegraphics[height=10.5pt]{icon/linkedin_1.png}} \hspace{0.15cm} \small \href{https://www.linkedin.com/in/cheng-ju-clement-lee-9b666a20b/}{Cheng-Ju (Clement) Lee}
+    \raisebox{-0.4ex}{\includegraphics[height=10.5pt]{icon/linkedin_1.png}} \hspace{0.15cm} \small \href{https://www.linkedin.com/in/cheng-ju-clement-lee-9b666a20b/}{Cheng-Ju (Clement) Lee}%
+    \ifshowphone \\ \raisebox{-0.4ex}{\includegraphics[height=10.5pt]{icon/telephone.png}} \hspace{0.15cm} \small \phonenumber \fi
   \end{tabular}
 \end{minipage}
 
-\vspace{-0.04cm}
+\vspace{0.30cm}
 
 % --- Experience ---
-\SectionHeader{Experience}
+\SectionHeader{E}{XPERIENCE}
 
 \begin{workexperience}{Software Engineer}{Google (Google Home)}{Taipei}{September 2025 -- Present}
-  \item Owned firmware CI/CD and release infrastructure powering Google Home devices across \textbf{hundreds of multi-region build VMs} without added hardware, cutting rate-limiting failures by \textbf{\bgt90\%}, postsubmit infra failures by \textbf{\bgt95\%}, and queue stalls from \textbf{days to \blt3s}, via throttling telemetry, regional fleet rebalancing, and distributed deadlock fixes.
-  \item Architected an extensible full-stack search and navigation platform for Matter / smart-home debugging, reaching \textbf{\bsim47\%} adoption in 3 weeks, cutting query latency to \textbf{\blt5s}, and removing \textbf{\bgt10s} switching waits, by building a custom query-language engine (replacing two legacy services) and a non-blocking multi-model prefetch architecture.
-  \item Built scalable AI-assisted operations and developer tooling adopted across team on-call shifts, accelerating fleet diagnostics and build root-cause analysis by \textbf{3.8x--7.5x} (78\%--91\% token reduction) and enabling same-day P0 recovery, by creating shared diagnostic CLIs, modular AI agent skills, and repo-wide AI code reviews.
-  \item Drove long-term platform maintainability and team standards, retiring a legacy backend with \textbf{zero downtime} and leading frontend modernization to \textbf{100\%} Angular Standalone and \textbf{56\%} Signals adoption (up from 0\%), by unifying web/CLI APIs, codifying architectural patterns into shared AI coding skills, and co-hosting a SWE intern.
+  \item Authored the Design Doc and architected an Angular/TypeScript Matter / smart-home debugging platform replacing two legacy services with a custom query engine and non-blocking prefetch; reached \textbf{\bsim47\% adoption} across \bsim400 engineers in 3 weeks, cutting multi-step lookups from \bsim30--60s to \textbf{\blt5s} and removing \bgt10s switching waits.
+  \item Owned Python-based firmware CI/CD and release infrastructure across hundreds of multi-region build VMs without added hardware; cut rate-limit failures by \textbf{\bgt90\%}, postsubmit infra failures by \textbf{\bgt95\%}, and queue stalls from days to \blt3s via telemetry, deadlock fixes, and cross-team fleet rebalancing.
+  \item Built AI-assisted diagnostic CLIs, modular agent skills, and repo-wide AI code reviews adopted across team on-call shifts, accelerating build root-cause analysis by \textbf{3.8x--7.5x} (78\%--91\% fewer tokens) and enabling same-day P0 recovery.
+  \item Retired a legacy backend with \textbf{zero downtime} by unifying web/CLI APIs, drove frontend modernization from 0\% to \textbf{100\% Angular Standalone} and 56\% Signals, codified team architecture standards, and co-hosted a SWE intern.
 \end{workexperience}
 
 \begin{workexperience}{Software Engineer}{AI Solution BU, ASUS}{Taipei}{February 2023 -- August 2025}
-  \item Built a real-time AI safety monitoring platform for streaming video analytics, increasing incident detection accuracy to \textbf{95\%} and reducing manual monitoring overhead.
-  \item Accelerated real-time computer vision pipelines (detection, segmentation, tracking, pose estimation), cutting pre- and post-processing latency by up to \textbf{93\%} and improving precision by \textbf{+0.12 mAP@50:95}.
-  \item Scaled production AI model serving and boosted GPU resource utilization by \textbf{1.6x} by building Kubernetes CI/CD and MLOps deployment pipelines with NVIDIA Triton.
-  \item Reduced system resource usage by \textbf{24\%} and streamlined cross-team execution by refactoring core Python modules (async and OOP design patterns) and partnering with PMs to align technical solutions with product goals.
+  \item Cut \mbox{pre-} and post-processing latency by up to \textbf{93\%} to \textbf{single-digit milliseconds} by profiling matrix operations across OpenCV, PyTorch, and scikit-image and reordering transforms, while raising accuracy by \textbf{+0.12 mAP@50:95} via data and training optimizations.
+  \item Scaled production AI model serving and raised GPU utilization by \textbf{1.6x} by building Kubernetes CI/CD and MLOps deployment pipelines with NVIDIA Triton.
+  \item Built a real-time AI safety monitoring platform for streaming video analytics, reaching \textbf{95\% incident detection accuracy} and reducing manual monitoring overhead.
+  \item Reduced system resource usage by \textbf{24\%} by refactoring core Python modules with asynchronous execution and cleaner object-oriented boundaries.
 \end{workexperience}
 
 \begin{workexperience}{Project Manager \& AI Engineer}{Environmental Management Consultants Technologies (Emct)}{Taipei}{August 2021 -- January 2023}
-  \item Delivered a production AI inference service on GCP for the National Palace Museum supporting \textbf{500+ concurrent users} by leading system architecture and containerized FastAPI/Flask deployment.
-  \item Improved production model inference speed by \textbf{80\%} while maintaining accuracy by applying multi-task/multi-label learning and model quantization techniques.
-  \item Drove end-to-end delivery from concept to launch by owning product lifecycle, \textbf{Figma} UI/UX design, and cross-functional coordination across engineering and client stakeholders.
+  \item Delivered a production GCP inference service supporting \textbf{500+ concurrent users} for the National Palace Museum by owning system architecture and containerized FastAPI/Flask deployment.
+  \item Improved model inference speed by \textbf{80\%} at parity accuracy through multi-task learning and model quantization, while owning end-to-end product delivery and Figma UI/UX design.
 \end{workexperience}
 
-\vspace{-0.18cm}
+\vspace{-0.14cm}
 
 % --- Education ---
-\SectionHeader{Education}
+\SectionHeader{E}{DUCATION}
 
 \noindent\textbf{\normalsize M.S. in Surveying and Geomatics} \hfill {\small\textcolor{customblue}{\textit{July 2019 -- July 2021}}}\par
 \vspace{0.02cm}
 {\small\textcolor{mutedgray}{National Chung Hsing University, Taichung \ $|$ \ GPA: 3.86}}\par
-\vspace{-0.13cm}
+\vspace{-0.12cm}
 \begin{itemize}[leftmargin=0.45cm, labelsep=0.22cm, itemsep=0.04cm, topsep=0.06cm, parsep=0pt]
-  \fontsize{9.15pt}{11.55pt}\selectfont
+  \fontsize{9.5pt}{11.75pt}\selectfont
   \item \textbf{First Author:} \href{https://doi.org/10.1016/j.compag.2023.107739}{\textit{Single-plant broccoli growth monitoring using deep learning with UAV imagery}} (\textit{Computers and Electronics in Agriculture}, 2023)
 \end{itemize}
-\vspace{0.06cm}
+\vspace{0.05cm}
 
 \noindent\textbf{\normalsize B.S. in Civil Engineering} \hfill {\small\textcolor{customblue}{\textit{September 2013 -- June 2018}}}\par
 \vspace{0.02cm}
@@ -110,27 +118,24 @@
 \vspace{0.02cm}
 
 % --- Leadership & Activities ---
-\SectionHeader{Leadership \& Activities}
+\SectionHeader{L}{EADERSHIP \& ACTIVITIES}
 
-\vspace{-0.13cm}
-\begin{itemize}[leftmargin=0.45cm, labelsep=0.22cm, itemsep=0.05cm, topsep=0.06cm, parsep=0pt]
-  \fontsize{9.15pt}{11.55pt}\selectfont
-  \item \textbf{Violinist \& Former Student Conductor:} Performed with the National Taiwan Symphony Orchestra and Taipei Philharmonic. Previously led and conducted a 60+ member symphony orchestra as Concertmaster and Student Conductor.
-  \item \textbf{Community Music Organizer:} Organized and performed 20+ classical chamber music concerts in rural Taiwan, bringing live performances to underserved children.
+\vspace{-0.12cm}
+\begin{itemize}[leftmargin=0.45cm, labelsep=0.22cm, itemsep=0.04cm, topsep=0.06cm, parsep=0pt]
+  \fontsize{9.5pt}{11.75pt}\selectfont
+  \item \textbf{Violinist \& Former Student Conductor:} Performed as a violinist with the National Taiwan Symphony \mbox{Orchestra} and Taipei Philharmonic; led musical direction and operations for a 60+ member university symphony orchestra as \mbox{Concertmaster} and Student Conductor, and organized 20+ rural string quartet concerts for underserved children.
 \end{itemize}
-\vspace{-0.08cm}
+\vspace{-0.06cm}
 
-% --- Skills ---
-\SectionHeader{Skills}
+% --- Skills (At the Very Bottom, 1 Clean Category Per Line) ---
+\SectionHeader{S}{KILLS}
 
-{\fontsize{9.15pt}{11.55pt}\selectfont
-\noindent\textbf{Programming:} Python (Primary), TypeScript, \LaTeX \hspace{0.45cm} \textbf{OS:} Linux, Windows\\[0.05cm]
-\textbf{Frameworks \& Packages:} Angular, PyTorch, TensorFlow, ONNX, OpenCV, FastAPI, GStreamer, RabbitMQ, Celery\\[0.05cm]
-\textbf{Tools:} Kubernetes, Docker, GCP, CI/CD, NVIDIA Triton, Git, Figma\\[0.05cm]
-\textbf{Others:} Full-Stack, CI/CD Infra, Computer Vision, AI Agent Tooling, MLOps, Project Management, UI/UX\\[0.05cm]
-\textbf{Language:} Chinese (Native), English (Fluent)
+{\fontsize{9.5pt}{11.75pt}\selectfont
+\noindent\textbf{Languages:} Python, TypeScript\\[0.04cm]
+\textbf{Frontend \& Backend:} Angular (Standalone, Signals), FastAPI, Flask, Figma\\[0.04cm]
+\textbf{AI \& Vision:} PyTorch, TensorFlow, ONNX, OpenCV, scikit-image, NVIDIA Triton, GStreamer, AI Agent Tooling\\[0.04cm]
+\textbf{Infrastructure:} Kubernetes, Docker, GCP, CI/CD, RabbitMQ, Celery, Linux\\[0.04cm]
+\textbf{Spoken Languages:} Chinese (Native), English (Fluent)
 }
 
 \end{document}
-
-% Updated LaTeX resume (without phone, safe for public sharing) for Cheng-Ju (Clement) Lee.
